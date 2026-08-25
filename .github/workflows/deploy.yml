@@ -1,0 +1,56 @@
+# Builds the public Pages site (HTML + PDF) via artifact deploy — not git push —
+# so the ~146MB specimen PDF is allowed (Pages soft limit ~1GB; git push caps at 100MB).
+#
+# Triggered by repository_dispatch from TSB1999/Shitta-Bey after each specimen build.
+# Requires secret SHITTA_READ_TOKEN (PAT with read access to private Shitta-Bey releases).
+name: Deploy specimen site
+
+on:
+  repository_dispatch:
+    types: [deploy-specimen]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout site shell
+        uses: actions/checkout@v4
+
+      - name: Download specimen PDF from Shitta-Bey release
+        env:
+          GH_TOKEN: ${{ secrets.SHITTA_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp index.html _site/index.html
+          gh release download specimen \
+            --repo TSB1999/Shitta-Bey \
+            --pattern 'History-of-Lagos-JB-Losi-SPECIMEN.pdf' \
+            --dir _site
+          ls -lh _site
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

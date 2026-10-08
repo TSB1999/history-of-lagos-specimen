@@ -41,6 +41,10 @@ jobs:
             --repo TSB1999/Shitta-Bey \
             --pattern 'History-of-Lagos-JB-Losi-SPECIMEN.pdf' \
             --dir _site
+          gh release download specimen \
+            --repo TSB1999/Shitta-Bey \
+            --pattern 'History-of-Lagos-for-Children-Book-I-SPECIMEN.pdf' \
+            --dir _site
           ls -lh _site
 
       - name: Configure Pages

@@ -1,6 +1,9 @@
-# History of Lagos — Specimen
+# History of Lagos — Specimens
 
-Public specimen preview for the SHITTA-BEY.com print edition.
+Public specimen previews for the SHITTA-BEY.com editions:
+
+- *1914 History of Lagos*
+- *History of Lagos for Children: Book I* (story 001 open; 002–006 paywalled)
 
 **Live site (after GitHub Pages is enabled on `gh-pages`):**  
 https://tsb1999.github.io/history-of-lagos-specimen/
